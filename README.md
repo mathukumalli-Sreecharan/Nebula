@@ -1,24 +1,26 @@
 ﻿# NEBULA OS – AI Intelligence Helmet
 
-NEBULA OS is a hackathon project scaffold for an AI-assisted helmet system. The repository is organized so five team members can build and review their modules independently, then integrate them through documented API and event contracts.
+NEBULA OS is a **software-only hackathon prototype** for exploring an AI-assisted helmet experience. All development and demonstrations run on a laptop. The project does not include physical helmet hardware, embedded firmware, hardware drivers, or physical sensor integrations.
 
-> This initial commit contains project structure and starter configuration only. Vision, voice, context, policy, resource, and dashboard features are not implemented, and no models or sample data are included.
+> This repository provides project structure and starter configuration. Product features are not implemented, and no AI models or sample data are bundled.
 
 ## Architecture at a glance
 
 - **Frontend (`frontend/`)**: React and TypeScript dashboard, built with Vite and styled with Tailwind CSS. Recharts is available for future dashboard visualizations.
-- **Backend (`backend/`)**: Python service boundary based on FastAPI and Pydantic. Planned areas include API integration, persistence, event delivery, and modular services.
-- **Contracts (`contracts/`)**: Shared, versionable schemas and examples for messages crossing module boundaries.
-- **Assets and evaluation (`data/`, `models/`, `benchmarks/`)**: Reserved locations for approved inputs, model artifacts, and benchmark reports; these directories are intentionally empty.
+- **Backend (`backend/`)**: Python service boundary based on FastAPI and Pydantic. Planned areas include API integration, event delivery, simulation, and modular services.
+- **Contracts (`contracts/`)**: Shared, versionable schemas and examples for messages crossing module boundaries. Event documentation distinguishes `real`, `simulated`, and `fallback` data.
+- **Laptop-based inputs**: YOLO26s and OpenCV may process laptop webcam input or prerecorded videos. Helmet-related environmental and motion information may be simulated for demonstrations and testing. Voice AI is a software-based module.
+- **Resource monitoring**: The planned Resource Manager monitors actual laptop resources where supported. It must not invent hardware-specific measurements.
+- **Assets and evaluation (`data/`, `models/`, `benchmarks/`)**: Reserved locations for demonstration inputs, model artifacts, and benchmark reports. Simulated content must be clearly labeled and distinguished from real data.
 - **Docs (`docs/`)**: Architecture, ownership, contract, workflow, and demo safety guidance.
 
-A planned event path is: input modules (voice and vision) publish typed events; the context and policy modules interpret them; the resource manager reports system state; the backend exposes integrated state and events to the dashboard. This is a design direction, not an implemented or validated runtime.
+A planned event path is: voice and vision modules publish typed events; context and policy modules interpret them; the resource manager reports laptop system state; the backend exposes integrated state and events to the dashboard. This is a design direction, not an implemented or validated runtime.
 
 ## Technology stack
 
 - Frontend: React, TypeScript, Vite, Tailwind CSS, Recharts
-- Backend: Python, FastAPI, Pydantic, WebSockets (planned), SQLite (planned; Python standard library is sufficient for the initial boundary)
-- AI and system modules: YOLO26s and OpenCV, offline voice AI, context engine, policy engine, resource manager (planned)
+- Backend: Python, FastAPI, Pydantic, WebSockets (planned), SQLite (planned)
+- AI and system modules: YOLO26s and OpenCV, software-based offline voice AI, context engine, policy engine, resource manager (planned)
 
 ## Getting started
 
