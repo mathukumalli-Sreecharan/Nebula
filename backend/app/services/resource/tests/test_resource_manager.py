@@ -123,6 +123,7 @@ def test_gpu_is_explicitly_unavailable_without_supported_provider() -> None:
 
     assert snapshot.metrics.gpu_utilization.state is MetricState.UNAVAILABLE
     assert snapshot.metrics.gpu_utilization.value is None
+    assert snapshot.metrics.gpu_utilization.detail is not None
     assert "No supported GPU monitoring provider" in snapshot.metrics.gpu_utilization.detail
     assert snapshot.metrics.gpu_memory.state is MetricState.UNAVAILABLE
     assert snapshot.status is ResourceStatus.PARTIAL
@@ -133,6 +134,7 @@ def test_battery_is_explicitly_unavailable_when_system_has_no_battery() -> None:
 
     assert snapshot.metrics.battery.state is MetricState.UNAVAILABLE
     assert snapshot.metrics.battery.value is None
+    assert snapshot.metrics.battery.detail is not None
     assert "not supported or available" in snapshot.metrics.battery.detail
     assert snapshot.status is ResourceStatus.PARTIAL
 
@@ -145,6 +147,7 @@ def test_monitoring_errors_are_reported_without_fabricating_values() -> None:
 
     assert snapshot.metrics.cpu_utilization.state is MetricState.ERROR
     assert snapshot.metrics.cpu_utilization.value is None
+    assert snapshot.metrics.cpu_utilization.detail is not None
     assert "CPU read failed" in snapshot.metrics.cpu_utilization.detail
     assert snapshot.metrics.memory.state is MetricState.MEASURED
     assert snapshot.status is ResourceStatus.PARTIAL
